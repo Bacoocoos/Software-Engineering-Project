@@ -15,7 +15,7 @@ class AudioInput:
             self.audio = sd.rec(
                 int(self.duration * self.sampleRate),
                 samplerate = self.sampleRate,
-                channels = 1
+                channels = 1,
                 dtype = "float32"
             )
             sd.wait()
