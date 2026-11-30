@@ -41,6 +41,7 @@ def main():
         return
 
     user.selectVoice(selectedVoice)
+    print("Selected:", selectedVoice.getCharacterName())
 
     #creating the audio components
     audioInput = AudioInput(44100, 5)
@@ -48,7 +49,11 @@ def main():
     audioOutput = AudioOutput(5, False)
 
     #Take and validate the audio
-    audio = audioInput.captureAudio()
+    try:
+        audio = audioInput.captureAudio()
+    except RuntimeError as error:
+        print(error)
+        return
 
     if not audioInput.validateInput():
         print("No valid audio input detected")
@@ -56,15 +61,26 @@ def main():
 
     #convert the audio
     voiceConverter.startConvert()
-    converted = voiceConverter.convert(audio, selectedVoice, audioOutput)
+    try:
+        converted = voiceConverter.convert(audio, selectedVoice, audioOutput)
+    finally:
+        voiceConverter.stopConvert()
 
-    #validate and output the audio
+    if converted is None:
+        print("conversion failed")
+        return
+    
+    #validate and play the output
     if audioOutput.validateOutput():
-        audioOutput.playAudio()
-    else:
-        print("The audio output could not be generated and played")
+        audioOutput.adjustVolume(0.8)
 
-    voiceConverter.stopConvert()
+        try:
+            audioOutput.playAudio()
+        except Exception:
+            print("the converted audio could not be played")
+
+    else:
+        print("The audio output could not be generated")
 
 if __name__ == "__main__":
     main()
