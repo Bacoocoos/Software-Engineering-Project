@@ -3,7 +3,7 @@ import numpy as np
 
 class AudioInput:
 
-    def __init__(self, sampleRate, duration, audio):
+    def __init__(self, sampleRate, duration):
         self.sampleRate = sampleRate
         self.duration = duration
         self.audio = None

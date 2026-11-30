@@ -12,7 +12,7 @@ class VoiceConverter:
     def stopConvert(self):
         self.isActive = False
 
-    def convert(self, input, voice, AudioOutput):
+    def convert(self, input, voice, audioOutput):
         if not self.isActive:
             return None
         
