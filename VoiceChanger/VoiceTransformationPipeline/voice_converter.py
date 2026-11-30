@@ -1,3 +1,5 @@
+import numpy as np
+
 class VoiceConverter:
 
     def __init__(self, isActive, conversionQuality):
@@ -11,5 +13,19 @@ class VoiceConverter:
         self.isActive = False
 
     def convert(self, input, voice, AudioOutput):
-        #listen to the conversation, convert the input using the select voice, and send that converted voice to AudioOutput
+        if not self.isActive:
+            return None
+        
+        samples = input.flatten()
+
+        frequency = 30 + (int(voice.voiceID) % 3) * 10
+        time = np.arange(len(samples)) / audioOutput.sampleRate
+
+        effect = 0.7 + 0.3 * np.sin(2 * np.pi * frequency * time)
+
+        converted = samples * effect
+
+        audioOutput.audio = converted
+        audioOutput.isValid = True
+
         return converted
