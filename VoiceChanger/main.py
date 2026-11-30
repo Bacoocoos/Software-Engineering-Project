@@ -23,7 +23,11 @@ def main():
         print(f"{index + 1}. {voice.getCharacterName()}")
 
     #Ask the user to pick a voice
-    choice = int(input("Select a Voice: "))
+    try:
+        choice = int(input("Select a Voice: "))
+    except ValueError:
+        print("Please enter a valid number")
+        return
 
     #verify the selection
     if choice < 1 or choice > len(voices):
