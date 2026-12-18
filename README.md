@@ -1,84 +1,109 @@
-# Voice Changer
+# VoiceChanger
 
 ## Description
 
-This project is a python-based voice changer prototype that allows the user to select a video game character voice, record their own audio through a microphone, apply the selected audio effect, and play back the converted audio in real-time. The current implementation however uses only a basic audio modulation effect, real-time processing planned for future development.
+VoiceChanger is a Python desktop application that records a short microphone sample, applies a selectable audio effect, and plays the transformed recording. The interface is built with Tkinter. The effects are lightweight signal-processing presets; they are not AI voice cloning or real-time voice conversion.
 
 ## Requirements
 
 - Python 3.10 or newer
 - Microphone
-- Speaker or Headphones
+- Speakers or headphones
 - NumPy
-- Sounddevice
+- sounddevice
+- Tkinter (included with most standard Python installations; some Linux distributions package it separately)
 
-## Project Setup
+## Setup
 
-### 1. Clone the repository
+From the repository directory:
 
-Open a terminal and run:
+```bash
+cd VoiceChanger
+python -m venv .venv
+```
 
-	git clone https://github.com/Bacoocoos/Software-Engineering-Project
+Activate the environment on Windows:
 
-### 2. Navigate to the project directory
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-	cd Software-Engineering-Project/VoiceChanger
+On macOS/Linux:
 
-### 3. Create a virtual environment 
+```bash
+source .venv/bin/activate
+```
 
-	python -m venv .venv
+Install the Python dependencies:
 
-### 4. Activate the virtual environment
+```bash
+python -m pip install numpy sounddevice
+```
 
-on Windows:
+## Run the application
 
-	.venv\Scripts\Activate.ps1
+From inside the `VoiceChanger` directory, run:
 
-on Mac/Linux:
+```bash
+python main.py
+```
 
-	source .venv/bin/activate
+1. Choose an available effect from the dropdown.
+2. Click **Record (5 seconds)** and speak into your microphone.
+3. Wait for the recording and conversion to finish.
+4. Click **Play** to hear the transformed recording.
+5. Adjust playback volume with the slider.
 
-### 5. Install dependencies
+## Available effects
 
-	python -m pip install numpy sounddevice
-
-## Running the application
-
-From inside the VoiceChanger directory, run:
-
-	python main.py
-
-The application will display the available character voices.
-
-1. Select a character voice by entering its corresponding number
-2. Speak into your microphone when the recording prompt appears.
-3. Wait for the recording to finish.
-4. The application will apply the selected effect.
-5. The converted audio will play through your default audio output device
-
-## Available Character Voices
-
-- Char A - available
-- Char B - available
-- Char C - currently unavailable (This is used to demonstrate exception-handling)
+- Normal - plays the original recording without an added effect.
+- Deep - lowers playback pitch and plays the recording more slowly.
+- High Pitch - raises playback pitch and plays the recording faster.
+- Robot - applies ring modulation for an electronic sound.
+- Echo - mixes delayed copies of the recording into the original.
+- Char A and Char B - retained prototype character presets with different modulation effects.
+- Char C - remains unavailable to demonstrate selection validation and error handling.
 
 ## Troubleshooting
 
-### Microphone recording fails:
+### Microphone recording fails
 
-- Make sure your microphone is connected.
-- Check that python or your terminal has microphone permissions.
-- Make sure your microphone is selected as the default recording/input device.
+- Make sure the microphone is connected and selected as the system input device.
+- Check that the operating system allows Python to access the microphone.
+- Confirm that `sounddevice` is installed in the active virtual environment.
 
-Missing Python dependencies:
+### No sound during playback
 
-Run:
+- Check the system output device and volume.
+- Connect speakers or headphones.
+- Try another available audio output device.
 
-	python -m pip install numpy sounddevice
+### Tkinter cannot be imported
 
-## Current Limitations
+Tkinter is included with most Windows and macOS Python installations. On some Linux distributions, install the system package for Tkinter (for example, `python3-tk`).
 
-- The current conversion only uses a basic audio modulation effect instead of a realistic character voice replication
-- Character-specific voice models are not yet implemented
-- A graphical user interface is not yet implemented
-- User requests are not yet permanently stored
+## Project structure
+
+```text
+VoiceChanger/
+├── AudioCapture/
+│   └── audio_input.py
+├── AudioPlayback/
+│   └── audio_output.py
+├── VoiceChangerInterface/
+│   └── user.py
+├── VoiceRequestHandler/
+│   └── voice_request.py
+├── VoiceSelection/
+│   └── character_voice.py
+├── VoiceTransformationPipeline/
+│   └── voice_converter.py
+└── main.py
+```
+
+## Current limitations
+
+- Recording uses a fixed five-second duration.
+- Effects are basic signal-processing effects rather than realistic character voice models.
+- Processing is performed after recording, not continuously in real time.
+- Voice requests are not permanently stored.
